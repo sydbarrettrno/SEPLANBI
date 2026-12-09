@@ -39,3 +39,6 @@ data/.metadata-*.tmp
 
 .env*
 !.env.example
+
+# Dados locais da prévia territorial
+/.local/

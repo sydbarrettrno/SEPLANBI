@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import App from "./App";
+
 import { fetchAdminSession } from "./api";
 import { AdminAccessGate } from "./components/AdminAccessGate";
 import { ConstructionDashboardV3 } from "./components/ConstructionDashboardV3";
@@ -13,6 +14,11 @@ import { DashboardContentProvider, useDashboardContent } from "./content/Dashboa
 import type { ExtendedKpi } from "./extended";
 import type { DashboardFilters, PageId } from "./types";
 
+const LOCAL_PREVIEW = import.meta.env.MODE === "local-preview";
+const LocalPreview = LOCAL_PREVIEW ? lazy(async () => {
+  const { LocalPreview } = await import("./LocalPreview");
+  return { default: LocalPreview };
+}) : null;
 const KPI_BY_ROUTE: Record<string, ExtendedKpi> = {
   kpi04: 4,
   kpi05: 5,
@@ -84,7 +90,7 @@ function RootRoutes() {
 
   return (
     <>
-      {isConstruction ? (
+      {LocalPreview && (!route || route === "previa" || route.startsWith("previa/")) ? <Suspense fallback={<p>Carregando a prévia local…</p>}><LocalPreview indicator={route.split("/")[1]} /></Suspense> : isConstruction ? (
         <DashboardShell
           page="construction"
           menuOpen={menuOpen}

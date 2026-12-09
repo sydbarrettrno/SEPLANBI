@@ -84,6 +84,7 @@ export function Sidebar({ page, onNavigate, open, onClose, adminAuthorized = fal
         </div>
 
         <nav className="sidebar-nav-groups">
+          {import.meta.env.MODE === "local-preview" && <section className="sidebar-nav-section" aria-label="Prévia do extrato atual"><span className="sidebar-nav-heading">Base histórica</span><a className="ghost-button lp-return" href="#/previa" onClick={onClose}>Voltar à prévia do IPM</a></section>}
           {sections.map((section) => (
             <section className="sidebar-nav-section" key={section.label} aria-label={section.label}>
               <span className="sidebar-nav-heading">{section.label}</span>

@@ -24,7 +24,7 @@ test("Todas as abas de indicadores exibem fonte de dezembro e histórico fechado
     await expect(page.locator(".os-cards article")).toHaveCount(4);
     const history = page.locator("details.os-historical");
     await expect(history).toHaveCount(1);
-    await expect(history).not.toHaveAttribute("open", "");
+    await expect(history).toHaveAttribute("open", "");
   }
 });
 

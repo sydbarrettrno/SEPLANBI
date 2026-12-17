@@ -13,6 +13,7 @@ DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 
 from backend.final_entry import dashboard, health, query_from_params  # noqa: E402
+from backend.retrospectiva import retrospectiva_response  # noqa: E402
 from backend.analytics import analytics_response, export_public_csv, query_from_params as analytics_query_from_params  # noqa: E402
 from backend.indicator_views import indicator_view_response  # noqa: E402
 from backend.admin_store import AdminStoreError, load_copy, load_descriptions, save_descriptions  # noqa: E402
@@ -63,6 +64,8 @@ class DevHandler(SimpleHTTPRequestHandler):
                     payload = health()
                 elif action == "admin-session":
                     payload = {"ok": True, "authorized": False}
+                elif action == "retrospectiva-2026":
+                    payload = retrospectiva_response()
                 elif action == "dashboard-copy":
                     payload = load_copy()
                 elif action == "card-descriptions":

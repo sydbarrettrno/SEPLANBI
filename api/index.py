@@ -10,6 +10,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.final_entry import dashboard, health, query_from_params
+from backend.retrospectiva import retrospectiva_response
 from backend.analytics import analytics_response, export_public_csv, query_from_params as analytics_query_from_params
 from backend.indicator_views import indicator_view_response
 from backend.private_export import build_private_xlsx
@@ -202,6 +203,9 @@ class handler(BaseHTTPRequestHandler):
                 if not self._require_admin():
                     return
                 self._json(200, get_ipm_import(params.get("id", "")))
+                return
+            if action == "retrospectiva-2026":
+                self._json(200, retrospectiva_response())
                 return
             if action == "dashboard-copy":
                 self._json(200, load_copy())

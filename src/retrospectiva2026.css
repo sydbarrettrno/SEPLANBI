@@ -1,0 +1,79 @@
+/* Retrospectiva 2026: série isolada, sem modificar o tema dos demais painéis. */
+.retro-wrap { color:#17334b; display:grid; gap:20px; max-width:1440px; margin:0 auto 48px; }
+.retro-hero { position:relative; padding:34px 38px; background:linear-gradient(115deg,#093452 0%,#0c5265 68%,#167b7d 100%); border-radius:20px; color:white; box-shadow:0 12px 34px rgba(6,43,69,.12); }
+.retro-hero h1 { font-size:clamp(2rem,4vw,3rem); margin:7px 0 9px; color:white; font-weight:750; line-height:1.1; }
+.retro-hero p { color:#e2f0f5; margin:0; max-width:860px; font-size:1rem; }
+.retro-overline { color:#bcebdc; font-size:.75rem; font-weight:760; letter-spacing:.13em; }
+.retro-hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+.retro-hero-meta span { display:inline-block; padding:6px 12px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.19); border-radius:99px; font-size:.74rem; color:#e7f5fc; }
+.retro-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.retro-kpis article { display:flex; flex-direction:column; gap:5px; min-width:0; padding:22px; border-radius:15px; background:#fff; border:1px solid #dae4e9; box-shadow:0 2px 8px rgba(22,58,88,.045); }
+.retro-kpis small,.retro-status-grid small { font-size:.75rem; color:#557087; font-weight:650; }
+.retro-kpis strong,.retro-status-grid strong { display:block; font-size:2rem; line-height:1.12; font-weight:780; color:#073f61; letter-spacing:-.025em; }
+.retro-kpis span,.retro-status-grid span { color:#627a8f; font-size:.76rem; line-height:1.4; }
+.retro-panel { background:#fff; padding:24px; border:1px solid #dce6ea; border-radius:16px; min-width:0; box-shadow:0 2px 10px rgba(22,58,88,.04); }
+.retro-panel h2 { font-size:1.18rem; line-height:1.25; margin:0 0 8px; color:#103c55; font-weight:740; }
+.retro-panel p { color:#587086; font-size:.84rem; margin:0 0 14px; line-height:1.55; }
+.retro-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.retro-two { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:stretch; }
+.retro-legend { display:flex; align-items:center; gap:8px; font-size:.75rem; font-weight:650; color:#546d80; white-space:nowrap; }
+.retro-dot { display:inline-block; width:10px; height:10px; border-radius:3px; }
+.retro-dot-25 { background:#bed4e0; }.retro-dot-26 { background:#0b7d89; }
+.retro-months { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; padding-top:10px; min-height:214px; }
+.retro-month { display:flex; flex-direction:column; align-items:center; min-width:0; color:#637789; }
+.retro-month-bars { height:146px; width:100%; display:flex; align-items:flex-end; justify-content:center; gap:3px; border-bottom:1px solid #dfe9ed; }
+.retro-month-bars>div { flex:1; max-width:19px; border-radius:4px 4px 0 0; min-height:1px; }
+.retro-b-25 { background:#bed4e0; }.retro-b-26 { background:#0b7d89; }
+.retro-month b { font-size:.7rem; margin-top:8px; color:#456278; }.retro-month small { font-size:.63rem; }
+.retro-bars { display:grid; gap:12px; }
+.retro-bar>div:first-child { display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:#335a70; font-size:.83rem; font-weight:600; line-height:1.35; }
+.retro-bar strong { color:#0a6474; font-size:.88rem; white-space:nowrap; }
+.retro-bar small { color:#74899a; font-size:.7rem; }
+.retro-track { height:8px; background:#e8f0f2; margin:6px 0 3px; border-radius:20px; overflow:hidden; }
+.retro-track i { display:block; height:100%; background:linear-gradient(90deg,#0b637f,#18a19a); border-radius:20px; }
+.retro-scroll { width:100%; overflow-x:auto; }
+.retro-tablelimit { max-height:480px; overflow-y:auto; }
+.retro-scroll table { width:100%; border-collapse:collapse; min-width:470px; font-size:.82rem; }
+.retro-scroll th { position:sticky; top:0; z-index:1; text-align:left; background:#eef5f7; color:#31576c; font-size:.74rem; padding:11px; white-space:nowrap; }
+.retro-scroll td { padding:11px; border-bottom:1px solid #e7eef1; color:#38566c; vertical-align:top; }
+.retro-scroll tbody tr:nth-child(even) { background:#fafcfd; }
+.retro-scroll tfoot { background:#eef5f7; font-weight:700; }
+.retro-scroll td:nth-child(n+2),.retro-scroll th:nth-child(n+2) { text-align:right; }
+.retro-projects td:nth-child(2),.retro-projects td:nth-child(3) { text-align:left; }
+.retro-panel .retro-note { margin:13px 0 0; font-size:.76rem; color:#748799; }
+.retro-toggle { font-size:.79rem; display:flex; align-items:center; gap:7px; color:#46677b; white-space:nowrap; }
+.retro-toggle input { accent-color:#0b7280; }
+.retro-input,.retro-filters input,.retro-filters select { box-sizing:border-box; border:1px solid #cbdee3; background:#fff; color:#234960; padding:11px 12px; border-radius:9px; font:inherit; font-size:.84rem; min-width:0; }
+.retro-input { display:block; width:min(100%,360px); margin:2px 0 14px; }
+.retro-input:focus,.retro-filters input:focus,.retro-filters select:focus { outline:2px solid #17a9a7; outline-offset:1px; }
+.retro-status-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:14px 0 20px; }
+.retro-status-grid>div { border:1px solid #e1ebec; border-radius:12px; padding:14px; background:#f8fbfa; }
+.retro-km { text-align:right; min-width:125px; }
+.retro-km strong { font-size:1.6rem; color:#0c6980; display:block; }.retro-km small { display:block; color:#658095; font-size:.72rem; }
+.retro-filters { display:grid; grid-template-columns:minmax(160px,1fr) minmax(140px,200px) minmax(140px,175px); gap:9px; margin:4px 0 14px; }
+.retro-disclaimer { padding:20px 24px; border-radius:14px; background:#eaf5f2; border:1px solid #c5e4d7; }
+.retro-disclaimer strong { color:#165847; }
+.retro-disclaimer p { margin:7px 0; font-size:.79rem; color:#3b655d; line-height:1.5; }
+@media (max-width:1040px) {
+  .retro-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .retro-two { grid-template-columns:1fr; }
+  .retro-status-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+  .retro-wrap { gap:13px; }
+  .retro-hero { padding:24px 19px; border-radius:13px; }
+  .retro-panel { padding:16px; }
+  .retro-kpis { gap:9px; }
+  .retro-kpis article { padding:14px; }
+  .retro-kpis strong { font-size:1.45rem; }
+  .retro-kpis small { font-size:.7rem; }
+  .retro-months { gap:3px; }
+  .retro-month-bars { height:110px; }
+  .retro-month b { font-size:.59rem; }
+  .retro-month small { font-size:.55rem; }
+  .retro-month-bars>div { gap:1px; }
+  .retro-status-grid { grid-template-columns:1fr; }
+  .retro-filters { grid-template-columns:1fr; }
+  .retro-heading { gap:8px; }
+  .retro-km { text-align:left; }
+}

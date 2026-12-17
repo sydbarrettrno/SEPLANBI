@@ -6,6 +6,7 @@ import { ConstructionDashboardV3 } from "./components/ConstructionDashboardV3";
 import { DashboardShell } from "./components/DashboardShell";
 import { ExtendedIndicatorPanel } from "./components/ExtendedIndicatorPanel";
 import { Header } from "./components/Header";
+import { Retrospectiva2026Panel } from "./components/Retrospectiva2026Panel";
 import { IndicatorAuditSupplement } from "./components/IndicatorAuditSupplement";
 import { IndicatorMonthlyTrend } from "./components/IndicatorMonthlyTrend";
 import { TimeComparisonPanel } from "./components/TimeComparisonPanel";
@@ -79,12 +80,28 @@ function RootRoutes() {
   const kpi = useMemo(() => route === "projects" ? 10 : KPI_BY_ROUTE[route], [route]);
   const isProjects = route === "projects";
   const isConstruction = route === "construction";
+  const isRetro = route === "retrospectiva-2026";
   const updateExtendedFilters = (next: DashboardFilters) => setFilters({ ...next, recordset: "all", offset: 0 });
   const institutionalHeader = <Header onMenu={() => setMenuOpen(true)} />;
 
   return (
     <>
-      {isConstruction ? (
+      {isRetro ? (
+        <DashboardShell
+          page="retrospectiva-2026"
+          menuOpen={menuOpen}
+          onNavigate={navigate}
+          onMenuClose={() => setMenuOpen(false)}
+          adminAuthorized={adminAuthorized}
+          className="extended-route-shell"
+          beforeContent={institutionalHeader}
+        >
+          <nav className="extended-route-nav" aria-label="Navegação da retrospectiva">
+            <a className="ghost-button" href="#/overview">← {copy.common.breadcrumbOverview}</a>
+          </nav>
+          <Retrospectiva2026Panel />
+        </DashboardShell>
+      ) : isConstruction ? (
         <DashboardShell
           page="construction"
           menuOpen={menuOpen}

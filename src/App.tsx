@@ -10,6 +10,7 @@ import { IndicatorCoverage } from "./components/IndicatorCoverage";
 import { IndicatorDetail } from "./components/IndicatorDetail";
 import { KpiCard } from "./components/KpiCard";
 import { IPMUpdatePage } from "./components/IPMUpdatePage";
+import { OfficialIndicatorsPanel } from "./components/OfficialIndicatorsPanel";
 import { MonthlyFlowBarChart } from "./components/MonthlyFlowBarChart";
 import { useDashboardContent } from "./content/DashboardContentContext";
 import { formatDays, formatNumber, formatPercent, monthLabel } from "./format";
@@ -192,6 +193,10 @@ export default function App({ adminAuthorized = false }: AppProps) {
       beforeContent={<Header sourceDate={data?.meta.source_updated_at} scopeRows={data?.meta.scope_rows} onMenu={() => setMenuOpen(true)} />}
       afterContent={loading && data ? <div className="refresh-strip" aria-label="Atualizando dados"><i /></div> : null}
     >
+      {page !== "admin" && page !== "ipm-update" ? <OfficialIndicatorsPanel scope={page} /> : null}
+      <details open className="os-historical" hidden={page === "admin" || page === "ipm-update"}>
+        <summary>Consultar indicadores operacionais históricos (agosto/2026)</summary>
+        <p className="os-historical-note">Fonte anterior: 28/08/2026. A série abaixo é histórica e não deve ser confundida com o novo snapshot administrativo de 12/12/2026.</p>
       {page !== "admin" && page !== "ipm-update" && page !== "indicators" ? (
         <FilterBar
           filters={filters}
@@ -361,6 +366,7 @@ export default function App({ adminAuthorized = false }: AppProps) {
       {data && page === "stock" ? <BiPanel indicator="stock" filters={filters} onFilters={(next) => setFilters({ ...next, recordset: "all", offset: 0 })} /> : null}
 
       {data && page === "indicators" ? <IndicatorCoverage items={data.indicator_coverage} /> : null}
+      </details>
 
       {page === "ipm-update" && adminAuthorized ? <IPMUpdatePage /> : null}
 

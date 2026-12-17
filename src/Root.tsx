@@ -7,7 +7,6 @@ import { ExtendedIndicatorPanel } from "./components/ExtendedIndicatorPanel";
 import { IndicatorAuditSupplement } from "./components/IndicatorAuditSupplement";
 import { IndicatorMonthlyTrend } from "./components/IndicatorMonthlyTrend";
 import { Sidebar } from "./components/Sidebar";
-import { Retrospectiva2026Panel } from "./components/Retrospectiva2026Panel";
 import { TimeComparisonPanel } from "./components/TimeComparisonPanel";
 import { DashboardContentProvider, useDashboardContent } from "./content/DashboardContentContext";
 import type { ExtendedKpi } from "./extended";
@@ -79,24 +78,11 @@ function RootRoutes() {
   const kpi = useMemo(() => route === "projects" ? 10 : KPI_BY_ROUTE[route], [route]);
   const isProjects = route === "projects";
   const isConstruction = route === "construction";
-  const isRetro = route === "retrospectiva-2026";
   const updateExtendedFilters = (next: DashboardFilters) => setFilters({ ...next, recordset: "all", offset: 0 });
 
   return (
     <>
-      {isRetro ? (
-        <div className="app-shell extended-route-shell">
-          <Sidebar page="retrospectiva-2026" onNavigate={navigate} open={menuOpen}
-            onClose={() => setMenuOpen(false)} adminAuthorized={adminAuthorized} />
-          <div className="app-main"><main className="content">
-            <nav className="extended-route-nav" aria-label="Navegação da retrospectiva">
-              <button className="ghost-button extended-menu-launcher" type="button" onClick={() => setMenuOpen(true)}>☰ Menu</button>
-              <a className="ghost-button" href="#/overview">← Visão geral</a>
-            </nav>
-            <Retrospectiva2026Panel />
-          </main></div>
-        </div>
-      ) : isConstruction ? (
+      {isConstruction ? (
         <div className="app-shell extended-route-shell">
           <Sidebar
             page="construction"

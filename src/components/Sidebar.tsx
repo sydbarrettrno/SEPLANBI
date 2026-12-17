@@ -16,6 +16,7 @@ const NAV_ICONS: Record<string, string> = {
   stock: "▤",
   kpi04: "◷",
   projects: "◆",
+  "retrospectiva-2026": "▤",
   construction: "▥",
   processes: "▤",
   indicators: "◫",
@@ -30,6 +31,7 @@ const NAV_ICON_STYLES: Record<string, { color: string; background: string; boxSh
   stock: { color: "#ffb35f", background: "rgba(224, 125, 30, .17)", boxShadow: "inset 0 0 0 1px rgba(255, 179, 95, .08)" },
   kpi04: { color: "#b7a7ff", background: "rgba(118, 96, 201, .20)", boxShadow: "inset 0 0 0 1px rgba(183, 167, 255, .09)" },
   projects: { color: "#62c8ff", background: "rgba(37, 152, 205, .18)", boxShadow: "inset 0 0 0 1px rgba(98, 200, 255, .08)" },
+  "retrospectiva-2026": { color: "#63d8c6", background: "rgba(27, 139, 133, .18)", boxShadow: "inset 0 0 0 1px rgba(98, 200, 255, .08)" },
   construction: { color: "#73ddb0", background: "rgba(45, 159, 112, .19)", boxShadow: "inset 0 0 0 1px rgba(115, 221, 176, .09)" },
   processes: { color: "#a7bad0", background: "rgba(126, 151, 178, .16)", boxShadow: "inset 0 0 0 1px rgba(167, 186, 208, .08)" },
   indicators: { color: "#7cc5ff", background: "rgba(52, 137, 207, .16)", boxShadow: "inset 0 0 0 1px rgba(124, 197, 255, .08)" },
@@ -48,7 +50,7 @@ const BASE_SECTIONS: NavSection[] = [
   { label: "Visão geral", items: ["overview"] },
   { label: "Fluxo", items: ["received", "outputs", "stock"] },
   { label: "Análise", items: ["kpi04", "indicators", "processes"] },
-  { label: "Gestão", items: ["construction", "projects"] },
+  { label: "Gestão", items: ["construction", "projects", "retrospectiva-2026"] },
 ];
 
 export function Sidebar({ page, onNavigate, open, onClose, adminAuthorized = false }: SidebarProps) {
@@ -59,6 +61,7 @@ export function Sidebar({ page, onNavigate, open, onClose, adminAuthorized = fal
     kpi04: { label: copy.kpi04.title, caption: "Tempo de tramitação" },
     construction: { label: "Construção Civil", caption: "Alvarás e área autorizada" },
     projects: { label: "Projetos Públicos", caption: "Carteira gerencial" },
+    "retrospectiva-2026": { label: "Retrospectiva 2026", caption: "Protocolos e carteira SEPLAN" },
     "ipm-update": { label: "Atualização IPM", caption: "Enviar base diária" },
   };
   const sections = adminAuthorized

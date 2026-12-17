@@ -32,7 +32,7 @@ class OfficialSnapshotV05Tests(unittest.TestCase):
         self.assertEqual(sum(c["inactivity"].values()), 3424)
         self.assertEqual(sum(c["over30"].values()), 2695)
         self.assertIn("nao SLA", self.d["limitations"]["inactivity"])
-        self.assertIn("setor", self.d["limitations"])
+        self.assertIn("sector", self.d["limitations"])
         self.assertIn("historical_events", self.d["limitations"])
 
     def test_nao_publica_dados_pessoais(self):

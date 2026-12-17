@@ -194,7 +194,7 @@ export default function App({ adminAuthorized = false }: AppProps) {
       afterContent={loading && data ? <div className="refresh-strip" aria-label="Atualizando dados"><i /></div> : null}
     >
       {page !== "admin" && page !== "ipm-update" ? <OfficialIndicatorsPanel scope={page} /> : null}
-      <details className="os-historical" hidden={page === "admin" || page === "ipm-update"}>
+      <details open className="os-historical" hidden={page === "admin" || page === "ipm-update"}>
         <summary>Consultar indicadores operacionais históricos (agosto/2026)</summary>
         <p className="os-historical-note">Fonte anterior: 28/08/2026. A série abaixo é histórica e não deve ser confundida com o novo snapshot administrativo de 12/12/2026.</p>
       {page !== "admin" && page !== "ipm-update" && page !== "indicators" ? (

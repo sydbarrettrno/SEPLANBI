@@ -9,11 +9,14 @@ import base64
 from collections import Counter
 from functools import lru_cache
 import gzip
+import hashlib
 import json
+import re
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 PARTS = [DATA_DIR / f"retrospectiva_2026_v01.json.gz.b64.part{x:02d}" for x in range(1, 5)]
+EXPECTED_DATASET_SHA256 = "b1944ba7188b64ecead62cc27b5a44805260dba8d86462d23ee22e1d61de9762"
 EXPECTED_PROTOCOLOS_SHA = "ac330a46e3b7d3973a5dd46adc800907169039b2af9eec06ba9d787ee4900010"
 EXPECTED_PROJETOS_SHA = "29339bdecfd8232bea352c65410335062f2b9f3ddcb53d05fb366bb36d6b7739"
 ALLOWED_PROJECT_FIELDS = {
@@ -30,6 +33,8 @@ def retrospectiva_response() -> dict:
     _check(all(part.is_file() for part in PARTS), "fragmentos ausentes")
     try:
         encoded = "".join(part.read_text(encoding="ascii").strip() for part in PARTS)
+        _check(hashlib.sha256(encoded.encode("ascii")).hexdigest() == EXPECTED_DATASET_SHA256,
+               "SHA-256 do dataset sanitizado")
         payload = gzip.decompress(base64.b64decode(encoded, validate=True))
         data = json.loads(payload.decode("utf-8"))
     except (OSError, ValueError, UnicodeError) as exc:
@@ -68,6 +73,10 @@ def retrospectiva_response() -> dict:
         "Projetos civis": 66, "Pavimentação": 93
     }, "famílias detalhadas")
     _check(all(set(x) == ALLOWED_PROJECT_FIELDS for x in q["registros"]), "campos não públicos")
+    email = re.compile(r"[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}")
+    long_digits = re.compile(r"(?:\\d[\\s./-]*){11,14}")
+    _check(not any(email.search(x["denominacao"]) or long_digits.search(x["denominacao"])
+                   for x in q["registros"]), "identificador pessoal potencial")
     _check(abs(sum((x["extensao_informada_m"] or 0) for x in q["registros"])
                - 43711.82) < 0.01, "metragem informada")
     _check(sum(x["familia"] == "Pavimentação" and

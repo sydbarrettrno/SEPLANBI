@@ -87,7 +87,7 @@ export function OfficialIndicatorsPanel({ scope }: Props) {
     processes:["Assuntos e situações IPM","Cruzamento dos assuntos normalizados com as situações administrativas, para os protocolos 2025–2026."],
     indicators:["Auditoria dos 11 indicadores","Disponibilidade de cada métrica com evidências da V04 e restrições da fonte."],
     construction:["Solicitações de licenciamento","Entradas classificadas em cinco assuntos; não são alvarás efetivamente expedidos."],
-    projects:["Projetos públicos","Carteira gerencial separada dos protocolos administrativos, sem data-base de execução comprovada."],
+    projects:["Carteira administrativa de projetos — dezembro","Carteira gerencial separada dos protocolos administrativos, sem data-base de execução comprovada."],
     kpi04:["KPI 04 — Tempo até encerramento formal","Medido desde a abertura até a baixa formal, para a coorte de protocolos abertos em 2026."],
     kpi05:["KPI 05 — Tempo sem movimentação","Contexto de inatividade administrativa. O atraso interno depende de dados não presentes na V04."],
     kpi06:["KPI 06 — Atendimento aos prazos","Não homologado: a base não contém regra oficial por procedimento nem suspensão de prazo verificável."],

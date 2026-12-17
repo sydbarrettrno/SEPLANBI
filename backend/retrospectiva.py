@@ -73,8 +73,8 @@ def retrospectiva_response() -> dict:
         "Projetos civis": 66, "Pavimentação": 93
     }, "famílias detalhadas")
     _check(all(set(x) == ALLOWED_PROJECT_FIELDS for x in q["registros"]), "campos não públicos")
-    email = re.compile(r"[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}")
-    long_digits = re.compile(r"(?:\\d[\\s./-]*){11,14}")
+    email = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
+    long_digits = re.compile(r"(?:\d[\s./-]*){11,14}")
     _check(not any(email.search(x["denominacao"]) or long_digits.search(x["denominacao"])
                    for x in q["registros"]), "identificador pessoal potencial")
     _check(abs(sum((x["extensao_informada_m"] or 0) for x in q["registros"])

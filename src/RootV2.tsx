@@ -116,7 +116,7 @@ function RootRoutes() {
             <a className="ghost-button" href="#/overview">← {copy.common.breadcrumbOverview}</a>
           </nav>
           <OfficialIndicatorsPanel scope="construction" />
-          <details className="os-historical"><summary>Consultar construção civil — dados operacionais de agosto/2026</summary>
+          <details open className="os-historical"><summary>Consultar construção civil — dados operacionais de agosto/2026</summary>
             <p className="os-historical-note">Série operacional histórica, sem atualização para dezembro.</p>
             <ConstructionDashboardV3 />
           </details>
@@ -136,7 +136,7 @@ function RootRoutes() {
             <a className="ghost-button" href="#/overview">{copy.common.breadcrumbOverview}</a>
           </nav>
           <OfficialIndicatorsPanel scope={route} />
-          <details className="os-historical"><summary>Consultar KPI operacional histórico — agosto/2026</summary>
+          <details open className="os-historical"><summary>Consultar KPI operacional histórico — agosto/2026</summary>
             <p className="os-historical-note">Os cálculos anteriores usam a taxonomia operacional do corte de agosto, não o status administrativo de dezembro.</p>
           <ExtendedIndicatorPanel
             kpi={kpi}

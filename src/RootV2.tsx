@@ -7,7 +7,6 @@ import { DashboardShell } from "./components/DashboardShell";
 import { ExtendedIndicatorPanel } from "./components/ExtendedIndicatorPanel";
 import { Header } from "./components/Header";
 import { Retrospectiva2026Panel } from "./components/Retrospectiva2026Panel";
-import { OfficialIndicatorsPanel } from "./components/OfficialIndicatorsPanel";
 import { IndicatorAuditSupplement } from "./components/IndicatorAuditSupplement";
 import { IndicatorMonthlyTrend } from "./components/IndicatorMonthlyTrend";
 import { TimeComparisonPanel } from "./components/TimeComparisonPanel";
@@ -115,11 +114,7 @@ function RootRoutes() {
           <nav className="extended-route-nav" aria-label="Navegação da seção construção civil">
             <a className="ghost-button" href="#/overview">← {copy.common.breadcrumbOverview}</a>
           </nav>
-          <OfficialIndicatorsPanel scope="construction" />
-          <details open className="os-historical"><summary>Consultar construção civil — dados operacionais de agosto/2026</summary>
-            <p className="os-historical-note">Série operacional histórica, sem atualização para dezembro.</p>
-            <ConstructionDashboardV3 />
-          </details>
+          <ConstructionDashboardV3 />
         </DashboardShell>
       ) : kpi ? (
         <DashboardShell
@@ -135,9 +130,6 @@ function RootRoutes() {
             <a className="ghost-button" href={isProjects ? "#/overview" : "#/indicators"}>← {isProjects ? copy.common.breadcrumbOverview : copy.common.breadcrumbIndicators}</a>
             <a className="ghost-button" href="#/overview">{copy.common.breadcrumbOverview}</a>
           </nav>
-          <OfficialIndicatorsPanel scope={route} />
-          <details open className="os-historical"><summary>Consultar KPI operacional histórico — agosto/2026</summary>
-            <p className="os-historical-note">Os cálculos anteriores usam a taxonomia operacional do corte de agosto, não o status administrativo de dezembro.</p>
           <ExtendedIndicatorPanel
             kpi={kpi}
             filters={filters}
@@ -157,7 +149,6 @@ function RootRoutes() {
               onOwner={(owner) => updateExtendedFilters({ ...filters, owner: filters.owner === owner ? "" : owner })}
             />
           ) : null}
-          </details>
         </DashboardShell>
       ) : <App adminAuthorized={adminAuthorized} />}
 

@@ -19,7 +19,6 @@ import "./received-layout-v1.css";
 import "./hotfix-production-v1.css";
 import "./ipm-update.css";
 import "./retrospectiva2026.css";
-import "./official-indicators-v05.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -10,9 +10,9 @@ class IndicatorViewTests(unittest.TestCase):
 
         self.assertIsNotNone(comparison)
         self.assertEqual(comparison["current"]["from"], "2026-01-01")
-        self.assertEqual(comparison["current"]["to"], "2026-08-29")
+        self.assertEqual(comparison["current"]["to"], "2026-12-12")
         self.assertEqual(comparison["previous"]["from"], "2025-01-01")
-        self.assertEqual(comparison["previous"]["to"], "2025-08-29")
+        self.assertEqual(comparison["previous"]["to"], "2025-12-12")
         self.assertEqual(comparison["current"]["eligible"], data["metrics"]["eligible"])
         self.assertEqual(comparison["current"]["median_days"], data["metrics"]["median_days"])
         self.assertTrue(comparison["monthly"])
@@ -52,7 +52,7 @@ class IndicatorViewTests(unittest.TestCase):
     def test_other_kpis_keep_existing_contract(self):
         data = indicator_view_response({"kpi": "5", "threshold": "30"})
         self.assertEqual(data["status"], "DISPONÍVEL")
-        self.assertEqual(data["metrics"]["internal_queue"], 1545)
+        self.assertEqual(data["metrics"]["internal_queue"], 1612)
         self.assertNotIn("comparison", data)
 
 

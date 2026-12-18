@@ -54,7 +54,7 @@ test("estoque mantém responsabilidades como contexto após seleção", async ({
   expect(count).toBeGreaterThan(1);
   const internal = page.locator(".composition-legend [data-visual-key='Fila Interna SEPLAN']");
   await internal.click();
-  await expect.poll(() => recordCount(page)).toBe(1545);
+  await expect.poll(() => recordCount(page)).toBe(1612);
   await expect(page.locator(".composition-legend [data-visual-key]")).toHaveCount(count);
   await expect(internal).toHaveClass(/selected/);
 });

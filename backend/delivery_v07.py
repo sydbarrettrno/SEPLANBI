@@ -51,7 +51,7 @@ def dashboard(query):
         item for item in public_projects if core._clean(item.get("StatusAtual")).casefold() == "concluído".casefold()
     ]
 
-    data["meta"]["taxonomy_version"] = "V07"
+    data["meta"]["taxonomy_version"] = core.metadata().get("semantic_memory", {}).get("taxonomy_version", "V07")
     data["meta"]["category_count"] = len({core._clean(r.get("Categoria")) for r in rows})
 
     data["charts"]["received_categories"] = base._top_categories(received)

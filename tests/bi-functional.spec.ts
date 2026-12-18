@@ -50,9 +50,9 @@ function watchRuntime(page: Page) {
 test("recebidos: período homólogo, cross-filter e drill-down exato", async ({ page }) => {
   const failures = watchRuntime(page);
   await openPanel(page, "received");
-  await waitForCount(page, 2899);
-  await expect(page.getByText("2.899", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("2.838", { exact: true }).first()).toBeVisible();
+  await waitForCount(page, 4341);
+  await expect(page.getByText("4.341", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("4.074", { exact: true }).first()).toBeVisible();
 
   const month = page.locator(".month-columns [data-current-value]:not([data-current-value='0'])").first();
   const monthValue = Number(await month.getAttribute("data-current-value"));
@@ -75,7 +75,7 @@ test("recebidos: período homólogo, cross-filter e drill-down exato", async ({ 
   await category.click();
   await waitForCount(page, macroValue);
   await page.getByRole("button", { name: "Limpar seleção" }).click();
-  await waitForCount(page, 2899);
+  await waitForCount(page, 4341);
   await page.screenshot({ path: join(SCREENSHOTS, "recebidos-desktop.png"), fullPage: true });
   expect(failures).toEqual([]);
 });
@@ -83,10 +83,10 @@ test("recebidos: período homólogo, cross-filter e drill-down exato", async ({ 
 test("saídas: composição, saldo e seleção combinada reconciliam", async ({ page }) => {
   const failures = watchRuntime(page);
   await openPanel(page, "outputs");
-  await waitForCount(page, 2293);
-  await expect(page.getByText("961", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("1.332", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("+606", { exact: true }).first()).toBeVisible();
+  await waitForCount(page, 3583);
+  await expect(page.getByText("1.369", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("2.214", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("+758", { exact: true }).first()).toBeVisible();
 
   const month = page.locator(".flow-columns [data-output-value]:not([data-output-value='0'])").first();
   const monthValue = Number(await month.getAttribute("data-output-value"));
@@ -105,7 +105,7 @@ test("saídas: composição, saldo e seleção combinada reconciliam", async ({ 
   await expect(page.locator(".drill-breadcrumb")).toContainText("Tipo de saída");
 
   await page.getByRole("button", { name: "Limpar seleção" }).click();
-  await waitForCount(page, 2293);
+  await waitForCount(page, 3583);
   await page.screenshot({ path: join(SCREENSHOTS, "saidas-desktop.png"), fullPage: true });
   expect(failures).toEqual([]);
 });
@@ -113,15 +113,15 @@ test("saídas: composição, saldo e seleção combinada reconciliam", async ({ 
 test("estoque: responsabilidade, idade, categoria e status chegam aos protocolos exatos", async ({ page }) => {
   const failures = watchRuntime(page);
   await openPanel(page, "stock");
-  await waitForCount(page, 2159);
-  await expect(page.getByText("1.545", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("583", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("31", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("71,6%", { exact: true }).first()).toBeVisible();
+  await waitForCount(page, 2311);
+  await expect(page.getByText("1.612", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("655", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("44", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("69,8%", { exact: true }).first()).toBeVisible();
 
   const responsibility = page.locator(".composition-legend [data-visual-key='Fila Interna SEPLAN']");
   await responsibility.click();
-  await waitForCount(page, 1545);
+  await waitForCount(page, 1612);
 
   const age = page.locator("article:has(h2:text-is('Faixas desde a abertura')) [data-visual-key]").first();
   const ageValue = Number(await age.getAttribute("data-visual-value"));
@@ -140,7 +140,7 @@ test("estoque: responsabilidade, idade, categoria e status chegam aos protocolos
   await expect(page.locator(".drill-breadcrumb")).toContainText("Status");
 
   await page.getByRole("button", { name: "Limpar seleção" }).click();
-  await waitForCount(page, 2159);
+  await waitForCount(page, 2311);
   await page.screenshot({ path: join(SCREENSHOTS, "estoque-desktop.png"), fullPage: true });
   expect(failures).toEqual([]);
 });
@@ -160,14 +160,14 @@ test("API pública não contém campos privados e exporta somente a allowlist", 
 
 test("filtros globais, pesquisa e limpeza afetam o mesmo universo analítico", async ({ page }) => {
   await openPanel(page, "received");
-  await waitForCount(page, 2899);
+  await waitForCount(page, 4341);
 
   await openFilters(page);
   await page.screenshot({ path: join(SCREENSHOTS, "filtros-drawer-desktop.png"), fullPage: true });
   await page.getByLabel("Mês").selectOption("1");
   await page.getByLabel("Família de Processos").selectOption({ index: 1 });
   await page.getByRole("button", { name: "Aplicar filtros" }).click();
-  await expect.poll(() => recordCount(page)).toBeLessThan(2899);
+  await expect.poll(() => recordCount(page)).toBeLessThan(4341);
   await expect(page.locator(".received-filter-launcher")).toContainText("2 ativos");
   await expect(page.locator(".received-filter-summary")).toBeVisible();
 
@@ -175,7 +175,7 @@ test("filtros globais, pesquisa e limpeza afetam o mesmo universo analítico", a
   await expect(page.locator(".filter-drawer .active-filter-strip")).toContainText("Mês: 1");
   await expect(page.locator(".filter-drawer .active-filter-strip")).toContainText("Família de Processos:");
   await page.getByRole("button", { name: "Limpar filtros" }).click();
-  await waitForCount(page, 2899);
+  await waitForCount(page, 4341);
 
   const protocol = (await page.locator(".protocol-link").first().textContent())?.trim() ?? "";
   await openFilters(page);
@@ -184,10 +184,10 @@ test("filtros globais, pesquisa e limpeza afetam o mesmo universo analítico", a
   await waitForCount(page, 1);
   await openFilters(page);
   await page.getByRole("button", { name: "Limpar filtros" }).click();
-  await waitForCount(page, 2899);
+  await waitForCount(page, 4341);
 
   await page.goto("/#/stock");
-  await waitForCount(page, 2159);
+  await waitForCount(page, 2311);
   await openFilters(page);
   const filtersDialog = page.getByRole("dialog", { name: "Filtros do painel" });
   await expect(page.getByLabel("De", { exact: true })).toHaveCount(0);
@@ -202,9 +202,9 @@ test("filtros globais, pesquisa e limpeza afetam o mesmo universo analítico", a
   await expect(page.locator(".filter-drawer .active-filter-strip")).toContainText("Status: Em Análise");
   await expect(page.locator(".filter-drawer .active-filter-strip")).toContainText("Setor de tramitação:");
   await expect(page.locator(".filter-drawer .active-filter-strip")).toContainText("Responsabilidade: Interno");
-  await expect.poll(() => recordCount(page)).toBeLessThan(2159);
+  await expect.poll(() => recordCount(page)).toBeLessThan(2311);
   await page.getByRole("button", { name: "Limpar filtros" }).click();
-  await waitForCount(page, 2159);
+  await waitForCount(page, 2311);
 });
 
 test("filtro lateral, escala dos gráficos e cores semânticas ficam legíveis", async ({ page }) => {

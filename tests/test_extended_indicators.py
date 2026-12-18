@@ -8,18 +8,18 @@ class ExtendedIndicatorTests(unittest.TestCase):
     def test_kpi04_time_is_reconciled_and_uses_median_as_primary_context(self):
         data = extended_indicator_response({"kpi": "4"})
         self.assertEqual(data["status"], "DISPONÍVEL")
-        self.assertEqual(data["metrics"]["eligible"], 2293)
-        self.assertEqual(data["metrics"]["median_days"], 54.0)
-        self.assertEqual(data["metrics"]["p90_days"], 227.6)
-        self.assertEqual(sum(item["value"] for item in data["bands"]), 2293)
-        self.assertEqual(data["records"]["total"], 2293)
+        self.assertEqual(data["metrics"]["eligible"], 3583)
+        self.assertEqual(data["metrics"]["median_days"], 44.0)
+        self.assertEqual(data["metrics"]["p90_days"], 204.0)
+        self.assertEqual(sum(item["value"] for item in data["bands"]), 3583)
+        self.assertEqual(data["records"]["total"], 3583)
 
     def test_kpi05_only_uses_internal_queue(self):
         data = extended_indicator_response({"kpi": "5", "threshold": "30"})
         self.assertEqual(data["status"], "DISPONÍVEL")
-        self.assertEqual(data["metrics"]["internal_queue"], 1545)
-        self.assertEqual(data["metrics"]["stopped"], 1096)
-        self.assertEqual(data["records"]["total"], 1096)
+        self.assertEqual(data["metrics"]["internal_queue"], 1612)
+        self.assertEqual(data["metrics"]["stopped"], 1227)
+        self.assertEqual(data["records"]["total"], 1227)
         for item in data["records"]["items"]:
             self.assertIn(item["status"], {"Em Análise", "Finalização Interna"})
 
@@ -101,9 +101,9 @@ class ExtendedIndicatorTests(unittest.TestCase):
     def test_kpi11_matrix_and_stock_reconcile(self):
         data = extended_indicator_response({"kpi": "11", "row_dimension": "category", "column_dimension": "status", "limit": "500"})
         self.assertEqual(data["status"], "DISPONÍVEL")
-        self.assertEqual(data["metrics"]["stock"], 2159)
-        self.assertEqual(sum(cell["value"] for cell in data["matrix"]["cells"]), 2159)
-        self.assertEqual(data["records"]["total"], 2159)
+        self.assertEqual(data["metrics"]["stock"], 2311)
+        self.assertEqual(sum(cell["value"] for cell in data["matrix"]["cells"]), 2311)
+        self.assertEqual(data["records"]["total"], 2311)
 
     def test_public_extended_payload_contains_no_private_keys(self):
         forbidden = {
